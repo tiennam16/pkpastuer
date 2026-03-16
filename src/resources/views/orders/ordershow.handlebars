@@ -1,0 +1,441 @@
+<section class="section" id="section_762515935">
+		<div class="bg section-bg fill bg-fill bg-loaded">
+
+			
+			
+			
+
+		</div>
+
+		
+
+		<div class="section-content relative">
+			
+	<div id="gap-885250195" class="gap-element clearfix" style="display:block; height:auto;">
+		
+<style>
+#gap-885250195 {
+  padding-top: 74px;
+}
+</style>
+	</div>
+	
+<div class="row" id="row-194777076">
+
+	
+			
+			
+<div class="row row-collapse" id="row-882571959">
+
+	<div id="col-1931893327" class="col small-12 large-12">
+				<div class="col-inner" style="background-color:#125886;">
+			
+			
+	<div id="text-3727787407" class="text">
+		
+<h1>Đặt lịch khám chữa bệnh</h1>
+		
+<style>
+#text-3727787407 {
+  font-size: 1.45rem;
+  text-align: center;
+  color: rgb(255,255,255);
+}
+#text-3727787407 > * {
+  color: rgb(255,255,255);
+}
+@media (min-width:550px) {
+  #text-3727787407 {
+    font-size: 1.35rem;
+  }
+}
+</style>
+	</div>
+	
+	<div id="text-2553117147" class="text">
+		
+<p>Quý khách sử dụng dịch vụ Đặt hẹn trực tuyến, xin vui lòng đặt trước ít nhất là 24 giờ và trong giờ hành chính (7h – 16h) trước khi đến khám</p>
+		
+<style>
+#text-2553117147 {
+  font-size: 0.95rem;
+  text-align: center;
+  color: rgb(255,255,255);
+}
+#text-2553117147 > * {
+  color: rgb(255,255,255);
+}
+@media (min-width:550px) {
+  #text-2553117147 {
+    font-size: 1.2rem;
+  }
+}
+</style>
+	</div>
+	
+		</div>
+					</div>
+
+	
+
+    <!-- FORM thêm: Đặt lịch mới -->
+    <div class="order-create-form-wrapper">
+      <h2 class="order-create-form__title">Đặt lịch khám nhanh</h2>
+      <form action="/orders/store" method="POST" class="order-create-form">
+        <div class="order-create-form__row">
+          <label class="order-create-form__label" for="order_name">Họ và tên</label>
+          <input class="order-create-form__input" id="order_name" name="name" type="text" required />
+        </div>
+        <div class="order-create-form__row">
+          <label class="order-create-form__label" for="order_ngaysinh">Ngày sinh</label>
+          <input class="order-create-form__input" id="order_ngaysinh" name="ngaysinh" type="date" required />
+        </div>
+        <div class="order-create-form__row">
+          <label class="order-create-form__label" for="order_sdt">Số điện thoại</label>
+          <input class="order-create-form__input" id="order_sdt" name="sdt" type="tel" required />
+        </div>
+        <div class="order-create-form__row">
+          <label class="order-create-form__label" for="order_diachi">Địa chỉ</label>
+          <input class="order-create-form__input" id="order_diachi" name="diachi" type="text" required />
+        </div>
+        <div class="order-create-form__row">
+          <label class="order-create-form__label" for="order_loaikhams">Hình thức khám</label>
+          <select class="order-create-form__input" id="order_loaikhams" name="loaikhams" required>
+            <option value="">Chọn hình thức khám</option>
+            <option value="Khám BHYT">Khám BHYT</option>
+            <option value="Không khám BHYT">Khám Dịch Vụ</option>
+            <option value="Khám Theo Sự Kiện">Khám Theo Sự Kiện</option>
+          </select>
+        </div>
+        <div class="order-create-form__row">
+          <label class="order-create-form__label" for="order_ngaydat">Ngày đặt</label>
+          <input class="order-create-form__input" id="order_ngaydat" name="ngaydat" type="datetime-local" required />
+        </div>
+        <div class="order-create-form__actions">
+          <button class="order-create-form__submit" type="submit">Gửi yêu cầu</button>
+        </div>
+      </form>
+
+      <style>
+        .order-create-form-wrapper {
+          margin: 2rem auto 1.5rem;
+          max-width: 520px;
+          background: rgba(255, 255, 255, 0.92);
+          border-radius: 14px;
+          padding: 1.6rem 1.6rem 1.8rem;
+          box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+          border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .order-create-form__title {
+          margin: 0 0 1rem;
+          font-size: 1.4rem;
+          font-weight: 700;
+          text-align: center;
+          letter-spacing: 0.01em;
+        }
+
+        .order-create-form__row {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
+          margin-bottom: 0.9rem;
+        }
+
+        .order-create-form__label {
+          font-weight: 600;
+          font-size: 0.9rem;
+          color: #1f1f1f;
+        }
+
+        .order-create-form__input {
+          width: 100%;
+          padding: 0.65rem 0.75rem;
+          border: 1px solid rgba(0, 0, 0, 0.18);
+          border-radius: 10px;
+          background: rgba(255, 255, 255, 0.95);
+          font-size: 0.95rem;
+          outline: none;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .order-create-form__input:focus {
+          border-color: #0c8ce9;
+          box-shadow: 0 0 0 3px rgba(12, 140, 233, 0.18);
+        }
+
+        .order-create-form__actions {
+          display: flex;
+          justify-content: center;
+          margin-top: 0.6rem;
+        }
+
+        .order-create-form__submit {
+          padding: 0.85rem 1.45rem;
+          font-size: 1rem;
+          font-weight: 700;
+          color: #fff;
+          background: linear-gradient(120deg, #0c8ce9 0%, #0a5596 100%);
+          border: none;
+          border-radius: 999px;
+          cursor: pointer;
+          transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .order-create-form__submit:hover {
+          filter: brightness(1.05);
+          transform: translateY(-1px);
+        }
+
+        @media (max-width: 540px) {
+          .order-create-form-wrapper {
+            padding: 1.4rem 1.2rem 1.4rem;
+          }
+        }
+      </style>
+    </div>
+
+	<div id="col-1874507339" class="col small-12 large-12">
+				
+
+	
+
+<style>
+#row-882571959 > .col > .col-inner {
+  padding: 25px 25px 25px 25px;
+}
+</style>
+</div>
+		</div>
+				
+<style>
+#col-1990692173 > .col-inner {
+  border-radius: 10px;
+}
+</style>
+	</div>
+
+	
+
+	<div id="col-1622697560" class="col medium-4 small-12 large-4">
+				<div class="col-inner">
+			
+			
+
+  <div class="banner has-hover brd-8" id="banner-1564327612">
+          <div class="banner-inner fill">
+        <div class="banner-bg fill">
+            <div class="bg fill bg-fill bg-loaded"></div>
+                                    
+                    </div>
+		
+        <div class="banner-layers container">
+            <div class="fill banner-link"></div>            
+   <div id="text-box-1493058415" class="text-box banner-layer x50 md-x50 lg-x50 y50 md-y50 lg-y50 res-text">
+                                <div class="text-box-content text dark">
+              
+              <div class="text-inner text-left">
+                  
+<div class="row row-collapse align-middle" id="row-1850540638">
+
+	<div id="col-1290424272" class="col medium-2 small-2 large-2">
+				<div class="col-inner">
+			
+			
+	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_316512785">
+								<div class="img-inner dark" style="margin:0 0px 0px 0px;">
+			<img decoding="async" width="47" height="47" src="https://bvhagl.com.vn/wp-content/uploads/2025/06/circle_plus.png" class="attachment-large size-large" alt="">						
+					</div>
+								
+<style>
+#image_316512785 {
+  width: 100%;
+}
+@media (min-width:550px) {
+  #image_316512785 {
+    width: 100%;
+  }
+}
+</style>
+	</div>
+	
+		</div>
+					</div>
+
+	
+
+	<div id="col-2086220873" class="col medium-10 small-10 large-10">
+				<div class="col-inner">
+			
+			
+	<div id="text-37625263" class="text">
+		
+
+		
+<style>
+#text-37625263 {
+  font-size: 0.8rem;
+  text-align: left;
+}
+</style>
+	</div>
+	
+		</div>
+				
+<style>
+#col-2086220873 > .col-inner {
+  padding: 0px 0px 0px 10px;
+}
+@media (min-width:550px) {
+  #col-2086220873 > .col-inner {
+    padding: 0 10px 0px 10px;
+  }
+}
+</style>
+	</div>
+
+	
+</div>
+	<div id="text-2797262978" class="text">
+		
+
+		
+<style>
+#text-2797262978 {
+  font-size: 0.95rem;
+  text-align: left;
+}
+</style>
+	</div>
+	
+
+   
+  </a>
+
+	<div id="gap-1885908658" class="gap-element clearfix" style="display:block; height:auto;">
+		
+<style>
+#gap-1885908658 {
+  padding-top: 30px;
+}
+</style>
+	</div>
+	
+<div class="row row-collapse align-equal" id="row-449914958">
+
+	<div id="col-1956847549" class="col medium-2 small-2 large-2">
+				<div class="col-inner">
+			
+			
+	<div class="img has-hover x md-x lg-x y md-y lg-y" id="image_1479149132">
+								<div class="img-inner dark">
+			<img decoding="async" width="40" height="40" src="https://bvhagl.com.vn/wp-content/uploads/2025/06/phone_plus.png" class="attachment-large size-large" alt="">						
+					</div>
+								
+<style>
+#image_1479149132 {
+  width: 100%;
+}
+@media (min-width:550px) {
+  #image_1479149132 {
+    width: 73%;
+  }
+}
+</style>
+	</div>
+	
+		</div>
+					</div>
+
+	
+
+	<div id="col-1254259540" class="col medium-10 small-10 large-10">
+				<div class="col-inner">
+			
+			
+	<div id="text-2747428038" class="text">
+		
+
+		
+<style>
+#text-2747428038 {
+  font-size: 0.75rem;
+  text-align: left;
+}
+</style>
+	</div>
+	
+		</div>
+				
+<style>
+#col-1254259540 > .col-inner {
+  padding: 0px 0px 0px 10px;
+}
+</style>
+	</div>
+
+	
+</div>
+              </div>
+           </div>
+                            
+<style>
+#text-box-1493058415 {
+  width: 80%;
+}
+#text-box-1493058415 .text-box-content {
+  font-size: 177%;
+}
+</style>
+    </div>
+ 
+        </div>
+      </div>
+
+            
+<style>
+#banner-1564327612 {
+  padding-top: 195%;
+  background-color: rgb(255,255,255);
+}
+#banner-1564327612 .bg.bg-loaded {
+  background-image: url(https://bvhagl.com.vn/wp-content/uploads/2025/06/bg-hotline.png);
+}
+#banner-1564327612 .bg {
+  background-position: 65% 0%;
+}
+#banner-1564327612 .ux-shape-divider--top svg {
+  height: 150px;
+  --divider-top-width: 100%;
+}
+#banner-1564327612 .ux-shape-divider--bottom svg {
+  height: 150px;
+  --divider-width: 100%;
+}
+</style>
+  </div>
+
+
+		</div>
+					</div>
+
+	
+</div>
+		</div>
+
+		
+<style>
+#section_762515935 {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+#section_762515935 .ux-shape-divider--top svg {
+  height: 150px;
+  --divider-top-width: 100%;
+}
+#section_762515935 .ux-shape-divider--bottom svg {
+  height: 150px;
+  --divider-width: 100%;
+}
+</style>
+	</section>

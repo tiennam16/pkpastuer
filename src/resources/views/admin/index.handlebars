@@ -1,0 +1,62 @@
+{{!< layouts/admin}}
+
+<h1>Trang Quản Trị</h1>
+<p class="lead text-muted mb-4">Chọn mục để quản lý dữ liệu hệ thống</p>
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <i class="bi bi-heart-pulse admin-icon"></i>
+                <h5 class="card-title">Chuyên Khoa</h5>
+                <p class="card-text">Quản lý các chuyên khoa y tế</p>
+                <a href="/admin/chuyenkhoas" class="btn btn-primary">Quản lý</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <i class="bi bi-newspaper admin-icon"></i>
+                <h5 class="card-title">Tin Tức</h5>
+                <p class="card-text">Quản lý các bài viết tin tức</p>
+                <a href="/admin/news" class="btn btn-primary">Quản lý</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card admin-card">
+            <div class="card-body text-center">
+                <i class="bi bi-receipt admin-icon"></i>
+                <h5 class="card-title">Đơn Hàng</h5>
+                <p class="card-text">Quản lý đơn đặt lịch khám</p>
+                <a href="/admin/orders" class="btn btn-primary">Quản lý</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    }
+    .admin-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+    .admin-icon {
+        font-size: 3rem;
+        color: #3498db;
+        margin-bottom: 1rem;
+    }
+    .card-title {
+        font-weight: 700;
+        color: #2c3e50;
+    }
+    .card-text {
+        color: #7f8c8d;
+    }
+</style>

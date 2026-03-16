@@ -1,0 +1,34 @@
+{{!< layouts/admin}}
+
+<h1>Quản lý Chuyên Khoa</h1>
+<a href="/admin/chuyenkhoas/add" class="btn btn-primary mb-3">Thêm Chuyên Khoa</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Hình ảnh</th>
+            <th>Slug</th>
+            <th>Video ID</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each chuyenkhoas}}
+        <tr>
+            <td>{{this.name}}</td>
+            <td>{{this.description1}}</td>
+            <td><img src="{{this.image1}}" alt="" width="50"></td>
+            <td>{{this.slug}}</td>
+            <td>{{this.videoid}}</td>
+            <td>
+                <a href="/admin/chuyenkhoas/{{this._id}}/edit" class="btn btn-warning btn-sm">Sửa</a>
+                <form action="/admin/chuyenkhoas/{{this._id}}?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

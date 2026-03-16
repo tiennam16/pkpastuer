@@ -1,0 +1,34 @@
+{{!< layouts/admin}}
+
+<h1>Quản lý Tin Tức</h1>
+<a href="/admin/news/add" class="btn btn-primary mb-3">Thêm Tin Tức</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Hình ảnh</th>
+            <th>Slug</th>
+            <th>Video ID</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each news}}
+        <tr>
+            <td>{{this.name}}</td>
+            <td>{{this.description}}</td>
+            <td><img src="{{this.image}}" alt="" width="50"></td>
+            <td>{{this.slug}}</td>
+            <td>{{this.videoid}}</td>
+            <td>
+                <a href="/admin/news/{{this._id}}/edit" class="btn btn-warning btn-sm">Sửa</a>
+                <form action="/admin/news/{{this._id}}?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

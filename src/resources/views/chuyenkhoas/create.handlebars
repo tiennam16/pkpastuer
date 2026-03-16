@@ -1,0 +1,39 @@
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h2>Tạo Chuyên Khoa Mới</h2>
+            <form method="POST" action="/chuyenkhoas/store">
+                <div class="mb-3">
+                    <label for="name" class="form-label">Tên Chuyên Khoa</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="slug" class="form-label">Slug</label>
+                    <input type="text" class="form-control" id="slug" name="slug" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Mô Tả</label>
+                    <textarea class="form-control" id="description" name="description" rows="6" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="image1" class="form-label">URL Hình Ảnh</label>
+                    <input type="text" class="form-control" id="image1" name="image1">
+                </div>
+
+                <div class="mb-3">
+                    <label for="videoid" class="form-label">Video ID (YouTube)</label>
+                    <input type="text" class="form-control" id="videoid" name="videoid">
+                    <small class="form-text text-muted">Nếu có videoid, hình ảnh sẽ được tạo từ YouTube thumbnail</small>
+                </div>
+
+                <div>
+                    <button type="submit" class="btn btn-primary">Tạo</button>
+                    <a href="/" class="btn btn-secondary">Hủy</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

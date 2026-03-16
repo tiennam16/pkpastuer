@@ -1,0 +1,36 @@
+{{!< layouts/admin}}
+
+<h1>Quản lý Đơn Hàng</h1>
+<a href="/admin/orders/add" class="btn btn-primary mb-3">Thêm Đơn Hàng</a>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Họ tên</th>
+            <th>Ngày sinh</th>
+            <th>Địa chỉ</th>
+            <th>SĐT</th>
+            <th>Hình thức khám</th>
+            <th>Ngày đặt</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each orders}}
+        <tr>
+            <td>{{this.name}}</td>
+            <td>{{this.ngaysinh}}</td>
+            <td>{{this.diachi}}</td>
+            <td>{{this.sdt}}</td>
+            <td>{{this.loaikhams}}</td>
+            <td>{{this.ngaydat}}</td>
+            <td>
+                <a href="/admin/orders/{{this._id}}/edit" class="btn btn-warning btn-sm">Sửa</a>
+                <form action="/admin/orders/{{this._id}}?_method=DELETE" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

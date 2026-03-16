@@ -1,0 +1,35 @@
+{{!-- news listing with full-article layout, no detail pages --}}
+
+<div>
+    <h1 class="text-tintuc" style="color:rgb(22, 22, 155)">Tin Tức</h1>
+    <iframe width="800" height="500" src="https://www.youtube.com/embed/7ru78baVPAQ" title="Từ ngày 1/7 khám chữa bệnh với BHYT, người bệnh thêm nhiều quyền lợi | VTV24" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <p>Ngày 1/7, Luật Khám bệnh, chữa bệnh có hiệu lực, người bệnh khi đi khám chữa bệnh sẽ được hưởng nhiều quyền lợi hơn. Vậy những quyền lợi đó là gì? Mời quý vị cùng theo dõi trong phóng sự dưới đây.</p>
+</div>
+
+{{#each courses}}
+  <div class="gw-service-detail gw-container gw-margin35">
+    <p style="text-align:center"><span style="font-size:20px"><strong><span style="color:rgb(22, 22, 155)">NHẬN TƯ VẤN NGAY</span></strong></span></p>
+    <p style="text-align:center"><a href="https://www.facebook.com/PasteurGiaLai" class="call-button">LIÊN HỆ NGAY!</a></p>
+
+    {{!-- title --}}
+    <h2>
+      <span style="color:rgb(22, 22, 155)"><span style="font-size:16px"><span style="font-family:Arial,Helvetica,sans-serif">
+          <strong>{{this.name}}</strong>
+      </span></span></span>
+    </h2>
+
+    {{!-- description/content --}}
+    <p><span style="font-size:14px"><span style="font-family:Arial,Helvetica,sans-serif">{{this.description}}</span></span></p>
+
+    {{#if this.image}}
+    <p style="text-align:center">
+      <img alt="{{this.name}}" src="{{this.image}}">
+    </p>
+    {{/if}}
+
+    {{!-- generic fields fallback --}}
+    <hr>
+    
+    {{!-- call to action or related items could be inserted here as static markup or partials --}}
+  </div>
+{{/each}}

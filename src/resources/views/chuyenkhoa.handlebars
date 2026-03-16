@@ -1,0 +1,60 @@
+<main id="main" class="">
+
+
+<div id="content" role="main" class="content-area">
+	<section class="section" id="section_1499013392">
+		<div class="bg section-bg fill bg-fill bg-loaded">
+		</div>
+		<div class="section-content relative">
+			<div class="row-chuyen-khoa">
+			{{#each chuyenkhoas}}
+				<div class="col box-sd-ck medium-6 small-12 large-6">
+					<div class="col-inner">
+						<div class="icon-box testimonial-box icon-box-left chuyen-khoa text-left">
+							<div class="icon-box-img testimonial-image circle" style="width: 61px">
+								{{#if image1}}
+									<img decoding="async" width="200" height="150" src="{{image1}}" class="attachment-thumbnail size-thumbnail" alt="{{name}}">
+								{{else}}
+									<img decoding="async" width="200" height="150" src="/img/default.png" class="attachment-thumbnail size-thumbnail" alt="{{name}}">
+								{{/if}}
+							</div>
+							<div class="icon-box-text p-last-0">
+								<div class="testimonial-text line-height-small italic test_text first-reset last-reset is-italic">
+									<h3 style="color: #113f78;">{{name}}</h3>
+									<p><a class="text-primary" href="/chuyenkhoas/{{slug}}">Xem Chi Tiết</a></p>
+								</div>
+								<div class="testimonial-meta pt-half">
+									<strong class="testimonial-Đname test_name"></strong>
+									<span class="testimonial-company test_company"></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			{{/each}}
+			</div>
+
+		
+<style>
+#section_1499013392 {
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+#section_1499013392 .ux-shape-divider--top svg {
+  height: 150px;
+  --divider-top-width: 100%;
+}
+#section_1499013392 .ux-shape-divider--bottom svg {
+  height: 150px;
+  --divider-width: 100%;
+}
+</style>
+	</section>
+	
+		
+				
+</div>
+
+
+
+</main>

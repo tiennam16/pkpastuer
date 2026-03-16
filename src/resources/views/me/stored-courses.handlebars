@@ -1,0 +1,130 @@
+<form   name="container-form" method="POST" class="mt-4" action="/courses/handle-form-actions">
+    <h3>Trang Quản Trị</h3>
+    <div class="mt4">
+      <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="checkbox-all">
+      <label class="form-check-label" for="checkbox-all">
+        Chọn Tất Cả
+      </label>
+      </div>
+      <select class="form-control form-control-sm" name="action" required>
+        <option value="" >-- Chọn hành động --</option>
+        <option value="delete">Xóa</option>
+        
+      </select>
+      <button class="btn btn-primary btn-sm check-all-submit-btn" disabled>Áp Dụng</button>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+            <th scope="col">#</th>
+            <th scope="col">
+              Tên video
+              <a href="?_sort&column=name&type=asc">
+                <i class="bi bi-chevron-expand"></i>
+              </a>
+            </th>
+            <th scope="col">Thời gian tạo</th>
+            
+            </tr>
+        </thead>
+        <tbody>
+            {{#each courses}}
+            <tr>
+            <td>
+              <div class="form-check">
+                  <input class="form-check-input" type="checkbox" name="courseid[]" value="{{this._id}}" >
+              </div>
+            </td>
+            <th scope="row">{{@index}}</th>
+            <td>{{this.name}}</td>
+            <td>{{this.createdAt}}</td>    
+            <td>
+                <a href="/courses/{{this._id}}/edit" class="btn btn-link">Sửa</a>
+                <a href="" class="btn btn-link" data-toggle="modal" data-id="{{this._id}}" data-target="#delete-course-modal">Xóa</a>
+            </td>     
+            </tr>
+            {{/each}}
+            
+        </tbody>
+</table>
+</form>
+
+{{!-- Delete Confirm--}}
+
+<div id="delete-course-modal" class="modal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Xóa Video</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p>Xác Nhận Xóa Video ?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Đóng</button>
+        <button id="btn-delete-course" type="button" class="btn btn-danger">Xác Nhận</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm-->
+<form name="delete-course-form"  method="POST" ></form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var courseid;
+        var deleteForm = document.forms['delete-course-form'];
+        var btnDeleteCourse = document.getElementById('btn-delete-course');
+        var checkboxAll = $('#checkbox-all');
+        var courseItemcheckbox = $('input[name="courseid[]"]');
+        var checkAllSubmitBtn = $('.check-all-submit-btn');
+        var containerform = document.forms['container-form'];
+
+        $('#delete-course-modal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget); // Button that triggered the modal
+       courseid = button.data('id'); // Extract info from data-* attributes  
+    });
+   
+    btnDeleteCourse.onclick = function(){
+        alert(courseid);
+        deleteForm.action = '/courses/' + courseid + '?_method=DELETE';
+        deleteForm.submit();
+    };
+    checkboxAll.change(function(){
+      var ischecked = $(this).prop('checked');
+      courseItemcheckbox.prop('checked', ischecked);
+      renderCheckAllSubmitBtn();
+    });
+
+    // course item checkbox change
+    courseItemcheckbox.change(function(){
+      var ischeckdAll = courseItemcheckbox.length === $('input[name="courseid[]"]:checked').length;
+      checkboxAll.prop('checked', ischeckdAll);
+      renderCheckAllSubmitBtn();
+    });
+
+    
+
+    // check all submit button clicked
+    checkAllSubmitBtn.on('submit', function(e){
+      var isSubmitable = !$(this).hasClass('disabled');
+      if(!isSubmitable){
+         e.preventDefault();
+      } 
+    }); 
+
+    //render check all submit button
+    function renderCheckAllSubmitBtn(){
+      var checkedCount = $('input[name="courseid[]"]:checked').length;
+      var btnApply = $('.btn-primary');
+      if(checkedCount > 0){
+        checkAllSubmitBtn.attr('disabled', false);
+      } else {
+        checkAllSubmitBtn.attr('disabled', true);
+      }
+    }
+    });     
+</script>

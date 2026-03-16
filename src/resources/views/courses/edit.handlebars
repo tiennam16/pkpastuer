@@ -1,0 +1,23 @@
+<div class="mt-4">
+    <h1>Chỉnh sửa Tin Tức</h1>
+    <form  method="POST" action="/courses/{{course._id}}?_method=PUT">
+        <div class="form-group">
+            <label for="name">Tên Tin Tức</label>
+            <input type="text" class="form-control" value="{{course.name}}" id="name" name="name" required>
+        </div>
+         <div class="form-group">
+            <label for="description">Mô tả</label>
+            <textarea class="form-control"  id="description" name="description" rows="3" required>{{course.description}}</textarea>
+        </div>
+         
+        <div class="form-group">
+            <label for="slug">Ngôn Ngữ</label>
+            <input type="text" class="form-control"value="{{course.slug}}" id="slug" name="slug" required>
+        </div>
+         <div class="form-group">
+            <label for="videoid">ID video YouTube</label>
+            <input type="text" class="form-control"value="{{course.videoid}}"id="videoid" name="videoid">
+        </div>
+        <button type="submit" class="btn btn-primary">Cập nhật Video</button>
+    </form>
+</div>

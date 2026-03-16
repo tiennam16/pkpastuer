@@ -1,0 +1,15 @@
+<h1>Danh sách đơn hàng</h1>
+
+{{#if orders.length}}
+    <ul>
+        {{#each orders}}
+            <li>
+                <a href="/orders/{{this._id}}">{{this.name}} - {{this.loaikhams}} - {{this.sdt}}</a>
+            </li>
+        {{/each}}
+    </ul>
+{{else}}
+    <p>Chưa có đơn hàng nào.</p>
+{{/if}}
+
+<a href="/orders/ordershow">Quay lại trang đặt lịch</a>

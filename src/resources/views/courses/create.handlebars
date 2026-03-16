@@ -1,0 +1,26 @@
+<div class="mt-4">
+    <h1>Thêm Tin Tức</h1>
+    <form action="/courses/store" method="POST">
+        <div class="form-group">
+            <label for="name">Tên Tin Tức</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+         <div class="form-group">
+            <label for="description">Mô tả</label>
+            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        </div>
+         <div class="form-group">
+            <label for="image">URL hình ảnh</label>
+            <input type="text" class="form-control" id="image" name="image">
+        </div>
+        <div class="form-group">
+            <label for="slug">Ngôn Ngữ</label>
+            <input type="text" class="form-control" id="slug" name="slug" required>
+        </div>
+         <div class="form-group">
+            <label for="videoid">ID video YouTube</label>
+            <input type="text" class="form-control" id="videoid" name="videoid">
+        </div>
+        <button type="submit" class="btn btn-primary">Thêm khóa học</button>
+    </form>
+</div>
